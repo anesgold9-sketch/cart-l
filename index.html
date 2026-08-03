@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<!-- saved from url=(0062)file:///C:/Users/User/Downloads/gemini-code-1785779361071.html -->
+<html lang="ar" dir="rtl"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دار الأصالة | الأناقة الجزائرية تبدأ من هنا</title>
+    <link href="./index_files/css2" rel="stylesheet">
+    <link rel="stylesheet" href="./index_files/all.min.css">
+    
+    <style>
+        :root {
+            --primary-dark: #0A1F1C;
+            --primary-gold: #D4AF37;
+            --gold-light: #F3E5AB;
+            --gold-dark: #AA7C11;
+            --card-bg: rgba(255, 255, 255, 0.88);
+            --glass-border: rgba(212, 175, 55, 0.3);
+            --text-main: #2C3E50;
+            --text-muted: #555555;
+            --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: var(--primary-dark);
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(212, 175, 55, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(10, 31, 28, 0.9) 0%, transparent 50%),
+                linear-gradient(135deg, #0A1F1C 0%, #05100E 100%);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        #loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--primary-dark);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.6s ease, visibility 0.6s ease;
+        }
+
+        .loader-spinner {
+            width: 60px;
+            height: 60px;
+            border: 3px solid rgba(212, 175, 55, 0.2);
+            border-top: 3px solid var(--primary-gold);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 15px;
+        }
+
+        .loader-text {
+            color: var(--primary-gold);
+            font-size: 1.1rem;
+            letter-spacing: 2px;
+            font-weight: 600;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .card-container {
+            width: 100%;
+            max-width: 480px;
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 30px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5), 
+                        inset 0 0 20px rgba(212, 175, 55, 0.1);
+            overflow: hidden;
+            position: relative;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+            margin: auto;
+        }
+
+        .card-container.loaded {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .card-header {
+            position: relative;
+            padding: 40px 20px 25px 20px;
+            text-align: center;
+            background: linear-gradient(to bottom, rgba(10, 31, 28, 0.05), rgba(212, 175, 55, 0.05));
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .store-logo-img {
+            width: 110px;
+            height: 110px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 3px solid var(--primary-gold);
+            box-shadow: 0 10px 25px rgba(10, 31, 28, 0.3);
+            margin-bottom: 15px;
+            animation: floatLogo 4s ease-in-out infinite;
+        }
+
+        @keyframes floatLogo {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .store-title {
+            font-size: 2.2rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--gold-dark), var(--primary-gold), var(--gold-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+        }
+
+        .store-slogan {
+            font-size: 1rem;
+            color: var(--text-muted);
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .card-body {
+            padding: 30px 25px;
+        }
+
+        .ticker-wrap {
+            width: 100%;
+            overflow: hidden;
+            background: rgba(10, 31, 28, 0.04);
+            border-top: 1px dashed var(--glass-border);
+            border-bottom: 1px dashed var(--glass-border);
+            padding: 10px 0;
+            margin-bottom: 25px;
+            white-space: nowrap;
+        }
+
+        .ticker-move {
+            display: inline-block;
+            animation: ticker 25s linear infinite;
+        }
+
+        .ticker-item {
+            display: inline-block;
+            padding: 0 25px;
+            font-size: 0.95rem;
+            color: var(--primary-dark);
+            font-weight: 700;
+        }
+
+        .ticker-item i {
+            color: var(--primary-gold);
+            margin-left: 8px;
+        }
+
+        @keyframes ticker {
+            0% { transform: translate3d(0, 0, 0); }
+            100% { transform: translate3d(-50%, 0, 0); }
+        }
+
+        .section-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .section-title i {
+            color: var(--primary-gold);
+        }
+
+        .about-box {
+            background: rgba(255, 255, 255, 0.6);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 25px;
+        }
+
+        .about-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .about-list li {
+            font-size: 0.9rem;
+            color: var(--text-main);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .about-list li i {
+            color: #27ae60;
+        }
+
+        .specialties-text {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 8px;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .price-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(249, 246, 240, 0.9));
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 18px 15px;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.03);
+            transition: var(--transition-smooth);
+        }
+
+        .price-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-gold);
+            box-shadow: 0 12px 25px rgba(212, 175, 55, 0.15);
+        }
+
+        .price-card h4 {
+            font-size: 1.05rem;
+            color: var(--primary-dark);
+            margin-bottom: 6px;
+            font-weight: 700;
+        }
+
+        .price-card span {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            display: block;
+        }
+
+        .price-card .price-tag {
+            font-size: 1.25rem;
+            font-weight: 900;
+            color: var(--gold-dark);
+            margin-top: 8px;
+        }
+
+        .actions-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .btn-action {
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            width: 100%;
+            padding: 15px 20px;
+            border-radius: 14px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+            border: none;
+        }
+
+        .btn-call {
+            background: linear-gradient(135deg, #f3d06c, #D4AF37);
+            color: var(--primary-dark);
+            border: 1px solid rgba(212, 175, 55, 0.5);
+        }
+
+        .btn-whatsapp {
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+            color: #ffffff;
+        }
+
+        .btn-gps {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: #ffffff;
+        }
+
+        .btn-download {
+            background: linear-gradient(135deg, #34495e, #2c3e50);
+            color: #ffffff;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .btn-website {
+            background: var(--primary-dark);
+            color: var(--primary-gold);
+            border: 1px solid var(--glass-border);
+        }
+
+        .btn-action:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .btn-action i {
+            font-size: 1.2rem;
+        }
+
+        .ripple {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.4);
+            border-radius: 50%;
+            transform: scale(0);
+            animation: rippleEffect 0.6s linear;
+            pointer-events: none;
+        }
+
+        @keyframes rippleEffect {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+
+        .qr-section {
+            background: rgba(255, 255, 255, 0.7);
+            border: 2px solid var(--primary-gold);
+            border-radius: 20px;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.1);
+        }
+
+        .qr-frame {
+            width: 170px;
+            height: 170px;
+            margin: 0 auto 12px auto;
+            background: #ffffff;
+            padding: 8px;
+            border-radius: 12px;
+            border: 1px solid var(--glass-border);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .qr-frame img {
+            width: 150px;
+            height: 150px;
+            object-fit: contain;
+            display: block;
+        }
+
+        .qr-instruction {
+            font-size: 0.9rem;
+            color: var(--text-main);
+            font-weight: 700;
+        }
+
+        .social-footer {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+            padding: 20px 0;
+            border-top: 2px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .social-icon-brand {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            font-size: 1.25rem;
+            text-decoration: none;
+            transition: var(--transition-smooth);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .social-icon-brand:hover {
+            transform: translateY(-4px) scale(1.1);
+        }
+
+        .sc-web { background: #2c3e50; border: 1px solid var(--primary-gold); color: var(--primary-gold); }
+        .sc-loc { background: #e74c3c; }
+        .sc-phone { background: #f39c12; }
+        .sc-wa { background: #25D366; }
+        .sc-insta { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #df5950 45%, #c62965 60%, #8b00f9 90%); }
+        .sc-fb { background: #1877F2; }
+
+        .card-footer-text {
+            text-align: center;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-top: 20px;
+            padding-bottom: 10px;
+            letter-spacing: 0.5px;
+        }
+
+        @media (max-width: 480px) {
+            body { padding: 10px; }
+            .card-container { border-radius: 20px; }
+            .store-title { font-size: 1.8rem; }
+            .about-list { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="loader" style="opacity: 0; visibility: hidden;">
+        <div class="loader-spinner"></div>
+        <div class="loader-text">جاري تحضير دار الأصالة...</div>
+    </div>
+
+    <div class="card-container loaded" id="digitalCard">
+        
+        <div class="card-header">
+            <img src="./index_files/Gemini_Generated_Image_.jfif" alt="شعار دار الأصالة" class="store-logo-img">
+            <h1 class="store-title">دار الأصالة</h1>
+            <p class="store-slogan">الأناقة الجزائرية تبدأ من هنا</p>
+        </div>
+
+        <div class="card-body">
+            
+            <div class="ticker-wrap">
+                <div class="ticker-move">
+                    <span class="ticker-item"><i class="fas fa-star"></i> الأناقة الجزائرية تبدأ من هنا</span>
+                    <span class="ticker-item"><i class="fas fa-gem"></i> جودة عالية بأسعار مناسبة</span>
+                    <span class="ticker-item"><i class="fas fa-spray-can"></i> عطور عربية أصلية تدوم طويلاً</span>
+                    <span class="ticker-item"><i class="fas fa-tags"></i> عروض مستمرة وتخفيضات لفترة محدودة</span>
+                    <span class="ticker-item"><i class="fas fa-door-open"></i> مرحباً بكم عندنا</span>
+                </div>
+            </div>
+
+            <!-- نبذة عن المتجر بالفخامة المطلوبة -->
+            <div class="about-box">
+                <h3 class="section-title"><i class="fas fa-store"></i> نبذة عن المتجر الفاخر</h3>
+                <p class="specialties-text">تأسست <strong>"دار الأصالة"</strong> لتكون عنواناً رفيعاً للفخامة والذوق الرفيع، حيث نجسد أرقى معايير التراث الجزائري والعربي الأصيل بلمسات عصريّة ساحرة:</p>
+                <ul class="about-list">
+                    <li><i class="fas fa-check-circle"></i> الأقمصة العربية الملكية</li>
+                    <li><i class="fas fa-check-circle"></i> الأزياء الجزائرية العريقة</li>
+                    <li><i class="fas fa-check-circle"></i> نُخبة العطور الشرقية الأصيلة</li>
+                </ul>
+                <div style="margin-top: 12px; border-top: 1px dashed rgba(212,175,55,0.3); padding-top: 10px;">
+                    <ul class="about-list">
+                        <li><i class="fas fa-shield-alt"></i> جودة استثنائية</li>
+                        <li><i class="fas fa-coins"></i> أسعار تنافسية</li>
+                        <li><i class="fas fa-certificate"></i> تصميمات حصرية</li>
+                        <li><i class="fas fa-concierge-bell"></i> خدمة عملاء ملكية</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3 class="section-title"><i class="fas fa-tag"></i> دليل الأسعار المبدئي</h3>
+            <div class="pricing-grid">
+                <div class="price-card">
+                    <h4>الأقمصة</h4>
+                    <span>ابتداءً من</span>
+                    <div class="price-tag">1500 دج</div>
+                </div>
+                <div class="price-card">
+                    <h4>العطور</h4>
+                    <span>ابتداءً من</span>
+                    <div class="price-tag">200 دج</div>
+                </div>
+            </div>
+
+            <div class="actions-grid">
+                <a href="tel:0552052693" class="btn-action btn-call ripple-btn">
+                    <i class="fas fa-phone-alt"></i>
+                    <span>اتصل الآن (0552052693)</span>
+                </a>
+
+                <a href="https://wa.me/213552052693?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D9%88%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA%20%D8%AF%D8%A7%D8%B1%20%D8%A7%D9%84%D8%A3%D8%B5%D8%A7%D9%84%D8%A9" target="_blank" class="btn-action btn-whatsapp ripple-btn">
+                    <i class="fab fa-whatsapp"></i>
+                    <span>راسلنا عبر واتساب</span>
+                </a>
+
+                <a href="https://maps.app.goo.gl/BZhem4wKmadFh5Ar9" target="_blank" class="btn-action btn-gps ripple-btn">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>الموقع (Google Maps)</span>
+                </a>
+
+                <button onclick="downloadCardFile()" class="btn-action btn-download ripple-btn">
+                    <i class="fas fa-download"></i>
+                    <span>تحميل البطاقة كملف</span>
+                </button>
+
+                <a href="https://www.darelasala.dz/" target="_blank" class="btn-action btn-website ripple-btn">
+                    <i class="fas fa-globe"></i>
+                    <span>الموقع الإلكتروني</span>
+                </a>
+            </div>
+
+            <div class="qr-section">
+                <div class="qr-frame" id="qrcode">
+                    <img id="qrImage" src="./index_files/saved_resource" alt="QR Code لبطاقة دار الأصالة">
+                </div>
+                <p class="qr-instruction">امسح الكود لفتح بطاقة دار الأصالة</p>
+            </div>
+
+            <div class="social-footer">
+                <a href="https://www.darelasala.dz/" target="_blank" class="social-icon-brand sc-web" title="Website"><i class="fas fa-globe"></i></a>
+                <a href="https://maps.app.goo.gl/BZhem4wKmadFh5Ar9" target="_blank" class="social-icon-brand sc-loc" title="Location"><i class="fas fa-map-marker-alt"></i></a>
+                <a href="tel:0552052693" class="social-icon-brand sc-phone" title="Phone"><i class="fas fa-phone"></i></a>
+                <a href="https://wa.me/213552052693" target="_blank" class="social-icon-brand sc-wa" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                <a href="https://instagram.com/" target="_blank" class="social-icon-brand sc-insta" title="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="https://www.facebook.com/share/1Bf5nonGCA/" target="_blank" class="social-icon-brand sc-fb" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+            </div>
+
+            <div class="card-footer-text">
+                © 2026 دار الأصالة. جميع الحقوق محفوظة.
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        window.addEventListener('load', () => {
+            const loader = document.getElementById('loader');
+            const card = document.getElementById('digitalCard');
+            
+            setTimeout(() => {
+                loader.style.opacity = '0';
+                loader.style.visibility = 'hidden';
+                card.classList.add('loaded');
+            }, 500);
+
+            generateQR();
+        });
+
+        function generateQR() {
+            const currentUrl = window.location.href;
+            const qrImg = document.getElementById('qrImage');
+            qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(currentUrl)}`;
+        }
+
+        function downloadCardFile() {
+            const htmlContent = document.documentElement.outerHTML;
+            const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'Dar_Al_Asala_Business_Card.html';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        const buttons = document.querySelectorAll('.ripple-btn');
+        buttons.forEach(btn => {
+            btn.addEventListener('click', function (e) {
+                const x = e.clientX - e.target.getBoundingClientRect().left;
+                const y = e.clientY - e.target.getBoundingClientRect().top;
+
+                const ripples = document.createElement('span');
+                ripples.classList.add('ripple');
+                ripples.style.left = x + 'px';
+                ripples.style.top = y + 'px';
+
+                this.appendChild(ripples);
+
+                setTimeout(() => {
+                    ripples.remove();
+                }, 600);
+            });
+        });
+    </script>
+
+</body></html>
